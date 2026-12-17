@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\title{Technical report for the verification of gearbox components\\[0.3em]
+       \large Fundamentals of Machine Design -- A.Y. 2026/2027 -- Group 40}
+\author{Name Surname (s000000) \and Name Surname (s000000) \and Name Surname (s000000)}
+\date{\today}
+
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% =====================================================================
+\chapter{Introduction}
+% =====================================================================
+This report covers the structural verification of the input shaft A1 of the
+three-stage helical gearbox, its pinion R1 and the bearings A, B1, B2.
+Group input data (Annex~1): $P_{in} = 65$~kW, $n_{in} = 1150$~rpm,
+total ratio $\tau_{tot} = 18.32$. Gear efficiency is taken equal to 1.
+
+\begin{table}[h]
+  \centering
+  \caption{Data of gears R1 and R2 (16MnCr5, carburized and hardened).}
+  \label{tab:gears}
+  \begin{tabular}{lcc}
+    \toprule
+    Parameter & R1 & R2 \\
+    \midrule
+    Normal module $m_n$ [mm]          & 8  & 8  \\
+    Number of teeth $z$               & 11 & 29 \\
+    Helix angle $\psi$ [deg]          & 15 & 15 \\
+    Normal pressure angle $\phi_n$ [deg] & 20 & 20 \\
+    Face width $b$ [mm]               & 36 & 36 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Shaft A1 is made of the same steel: $\sigma_u = 1060$~MPa, $\sigma_y = 930$~MPa,
+$\sigma_{D-1} = 700$~MPa.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/shaft_A1_drawing.png}
+  \caption{Main sizes of shaft A1, bearing arrangement and verification sections S2, S4, S5.}
+  \label{fig:drawing}
+\end{figure}
+
+% =====================================================================
+\chapter{Shaft A1: forces and reactions}
+% =====================================================================
+The reference frame is the one of Figure~1 of the assignment: $z$ along the
+shaft axis from the pinion end towards support B, $x$ towards the centre of the
+pinion from the mesh point, $y$ completing the right-handed frame. The input
+torque $T_{in}$ is directed along $+z$. With the pinion driving, the tangential force
+on R1 opposes its rotation, which gives the directions of Fig.~\ref{fig:fbd}.
+
+\section{Forces on pinion R1}
+\begin{align}
+  T_{in} &= \frac{60\,P_{in}}{2\pi\,n_{in}} = \frac{60\cdot 65000}{2\pi\cdot 1150} = 539.7~\text{Nm} \\
+  m_t &= \frac{m_n}{\cos\psi} = 8.282~\text{mm}, \quad d_1 = z_1 m_t = 91.10~\text{mm}, \quad r_1 = 45.55~\text{mm} \\
+  \phi_t &= \arctan\frac{\tan\phi_n}{\cos\psi} = 20.65^\circ \\
+  F_{t1} &= \frac{T_{in}}{r_1} = 11\,849~\text{N}, \quad
+  F_{r1} = F_{t1}\tan\phi_t = 4\,465~\text{N}, \quad
+  F_{a1} = F_{t1}\tan\psi = 3\,175~\text{N}
+  \label{eq:forces}
+\end{align}
+
+\section{Reaction forces}
+The forces of R1 are applied at mid face width; bearing reactions at the
+bearing mid-planes. Support A (NJ 2212 ECP, $B = 28$~mm) sits against the
+\O 74~mm shoulder. At support B the resultant is applied midway between
+the mid-planes of B1 (6212) and B2 (NU 1012 ML). Only B carries axial load.
+
+\begin{table}[h]
+  \centering
+  \caption{Axial coordinates (origin at the pinion end of the shaft).}
+  \label{tab:coord}
+  \begin{tabular}{lcc}
+    \toprule
+    Point & Symbol & Value [mm] \\
+    \midrule
+    Pinion R1, mid face width & $z_{R1}$ & 24.0 \\
+    Bearing A                 & $z_A$    & 74.0 \\
+    Bearing unit B (B1: 239, B2: 264) & $z_B$ & 251.5 \\
+    Shaft length              & $L$      & 362.0 \\
+    Pitch radius of R1        & $r_1$    & 45.55 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fbd_scheme.png}
+  \caption{Static equilibrium of shaft A1 in the $z$--$x$ and $z$--$y$ planes.}
+  \label{fig:fbd}
+\end{figure}
+
+\paragraph{Plane $z$--$x$.} The axial force acts at the pitch radius and adds a couple $F_{a1} r_1$:
+\begin{equation}
+  \begin{cases}
+    F_{r1} + R_{x,A} + R_{x,B} = 0 \\
+    F_{r1} z_{R1} - F_{a1} r_1 + R_{x,A} z_A + R_{x,B} z_B = 0 \\
+    R_{z,B} - F_{a1} = 0
+  \end{cases}
+  \Rightarrow\;
+  R_{x,A} = -6\,537~\text{N},\; R_{x,B} = 2\,073~\text{N},\; R_{z,B} = 3\,175~\text{N}
+\end{equation}
+
+\paragraph{Plane $z$--$y$.}
+\begin{equation}
+  \begin{cases}
+    F_{t1} + R_{y,A} + R_{y,B} = 0 \\
+    F_{t1} z_{R1} + R_{y,A} z_A + R_{y,B} z_B = 0
+  \end{cases}
+  \Rightarrow\;
+  R_{y,A} = -15\,187~\text{N},\; R_{y,B} = 3\,338~\text{N}
+\end{equation}
+A negative sign means the reaction acts opposite to the direction drawn in Fig.~\ref{fig:fbd}.
+The cylindrical roller bearing A carries no axial load: $R_{z,A} = 0$.
+
+\section{Internal loads}
+Internal loads are evaluated on the positive face of each section (outward normal $+z$).
+The axial force is tensile between R1 and B, and the torque is constant between R1
+and the input end. Both bending moments vanish at the right of support B, which checks the reactions.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/N_z.pdf}\\
+  \includegraphics[width=0.85\textwidth]{figures/My_z.pdf}
+  \caption{Plane $z$--$x$: axial force $N(z)$ and bending moment $M_y(z)$.}
+  \label{fig:zx}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/Mx_z.pdf}
+  \caption{Plane $z$--$y$: bending moment $M_x(z)$.}
+  \label{fig:zy}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/Mb_z.pdf}\\
+  \includegraphics[width=0.85\textwidth]{figures/Mt_z.pdf}
+  \caption{Total bending moment $M_{b,tot} = \sqrt{M_x^2 + M_y^2}$ and torsional moment $M_t(z)$.}
+  \label{fig:MbMt}
+\end{figure}
+
+The maximum bending moment is $M_{b,tot,max} = 697.4$~Nm at bearing A ($z = 74$~mm),
+and $M_{t,max} = T_{in} = 539.7$~Nm.
+
+\begin{table}[h]
+  \centering
+  \caption{Internal loads at the verification sections.}
+  \label{tab:internal}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Section & $z$ [mm] & $N$ [N] & $M_x$ [Nm] & $M_y$ [Nm] & $M_{b,tot}$ [Nm] & $M_t$ [Nm] \\
+    \midrule
+    S2 & 34 & 3175 & $-118.5$ & 189.3 & 223.3 & 539.7 \\
+    S4 & 57 & 3175 & $-391.0$ & 292.0 & 488.0 & 539.7 \\
+    S5 & 88 & 3175 & $-545.7$ & 338.9 & 642.4 & 539.7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================
+\chapter{Static verification of shaft A1}
+% =====================================================================
+\section{Section properties}
+For the static check the keyseat sections (key L1, $10\times8\times30$, $t_1 = 5$~mm)
+use the reduced diameter $d - t_1 = 35$~mm. At a shoulder the smaller diameter is used.
+\begin{equation}
+  A = \frac{\pi d^2}{4}, \qquad W_b = \frac{\pi d^3}{32}, \qquad W_t = \frac{\pi d^3}{16}
+\end{equation}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/section_props.pdf}
+  \caption{Area, bending and torsional section modulus along shaft A1.}
+  \label{fig:props}
+\end{figure}
+
+\section{Stresses}
+\begin{equation}
+  \sigma_N = \frac{N}{A}, \quad \sigma_{M_B} = \frac{M_{b,tot}}{W_b}, \quad \tau_{M_t} = \frac{M_t}{W_t}, \quad
+  \sigma_{tot} = \sigma_N + \sigma_{M_B}, \quad \sigma_{id} = \sqrt{\sigma_{tot}^2 + 3\tau_{M_t}^2}
+\end{equation}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/stress_components.pdf}\\
+  \includegraphics[width=0.85\textwidth]{figures/equivalent_stress.pdf}
+  \caption{Stress components, total normal stress and von Mises equivalent stress along shaft A1.}
+  \label{fig:stress}
+\end{figure}
+
+\section{Static safety factor}
+Failure is assumed at full yielding, so $SF_s = \sigma_y / \sigma_{id}$.
+
+\begin{table}[h]
+  \centering
+  \caption{Static verification at the verification sections and at the critical point.}
+  \label{tab:static}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Section & $d$ [mm] & $\sigma_N$ [MPa] & $\sigma_{M_B}$ [MPa] & $\tau_{M_t}$ [MPa] & $\sigma_{id}$ [MPa] & $SF_s$ \\
+    \midrule
+    S2 ($z=34$) & 35 & 3.3 & 53.1 & 64.1 & 124.5 & 7.47 \\
+    S4 ($z=57$) & 45 & 2.0 & 54.6 & 30.2 & 77.0 & 12.1 \\
+    S5 ($z=88$) & 60 & 1.1 & 30.3 & 12.7 & 38.4 & 24.2 \\
+    \midrule
+    Keyseat end ($z=37$) & 35 & 3.3 & 60.5 & 64.1 & 128.1 & \textbf{7.26} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The most stressed region is the keyed pinion seat, where the reduced diameter
+carries the full input torque. The minimum static safety factor is
+\begin{equation}
+  SF_{s,min} = \frac{930}{128.1} = 7.26,
+\end{equation}
+so the shaft is largely verified against static failure.
+
+% =====================================================================
+\chapter{Fatigue verification of shaft A1 (S2, S4, S5)}
+% =====================================================================
+
+% =====================================================================
+\chapter{Pinion R1 verification (AGMA)}
+% =====================================================================
+\section{Bending}
+\section{Pitting}
+
+% =====================================================================
+\chapter{Bearings A, B1, B2 (SKF)}
+% =====================================================================
+
+% =====================================================================
+\chapter{Conclusions and submission tables}
+% =====================================================================
+% Example of cross-references: see Table~\ref{tab:gears} and Eq.~\eqref{eq:forces}.
+
+\begin{thebibliography}{9}
+  \bibitem{shigley} R.~G. Budynas, J.~K. Nisbett, \emph{Shigley's Mechanical Engineering Design}, McGraw-Hill.
+  \bibitem{agma} ANSI/AGMA 2001-D04.
+  \bibitem{skf} SKF, \emph{Rolling bearings} catalogue.
+\end{thebibliography}
+
+\end{document}
